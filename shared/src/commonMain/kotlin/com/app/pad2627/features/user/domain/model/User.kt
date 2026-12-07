@@ -2,6 +2,11 @@ package com.app.pad2627.features.user.domain.model
 
 import kotlinx.serialization.Serializable
 
+/*  =============== MODELO PRINCIPAL DEL USUARIO ===============
+    - User -> data class
+    - Rol -> enum class
+ */
+
 @Serializable
 data class User(
     /* Contiene los datos principales del usuario.
@@ -19,6 +24,12 @@ data class User(
 
     // ---------- Datos del usuario básicos, salud y preferencias gastronómicas ----------
     val basicInfo: UserBasicInfo,
-    val healthProfile: HealthProfile = HealthProfile(),
-    val gastroPref: GastroPref = GastroPref(),
+//    val healthProfile: HealthProfile = HealthProfile(),
+//    val gastroPref: GastroPref = GastroPref(),
 )
+
+enum class Rol {
+    // Tipo de usuario
+    CLIENT, // usuarios mayoritarios
+    BUSINESS, // dueños de un servicio
+}
