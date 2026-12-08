@@ -24,7 +24,7 @@ data class User(
 
     // ---------- Datos del usuario básicos, salud y preferencias gastronómicas ----------
     val basicInfo: UserBasicInfo,
-//    val healthProfile: HealthProfile = HealthProfile(),
+    val healthProfile: HealthProfile = HealthProfile(),
 //    val gastroPref: GastroPref = GastroPref(),
 )
 

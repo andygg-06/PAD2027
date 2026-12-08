@@ -1,6 +1,6 @@
 package com.app.pad2627.features.user.domain.model
 
-// import enum datas
+// IMPORT ENUMERADOS
 import com.app.pad2627.core.model.Allergies
 import com.app.pad2627.core.model.DietType
 
@@ -9,6 +9,6 @@ data class HealthProfile(
         - Tipo de dieta
         - Lista de alergias (sin repetición)
      */
-    val diet: DietType = DietType.NONE,
+    val diet: DietType = DietType.NONE, // por defecto
     val allergies: Set<Allergies> = emptySet(),
 )
