@@ -1,5 +1,9 @@
 package com.app.pad2627.features.user.domain.model
 
+// import enum datas
+import com.app.pad2627.core.model.Allergies
+import com.app.pad2627.core.model.DietType
+
 data class HealthProfile(
     /* Contiene la información de salud del usuario
         - Tipo de dieta
