@@ -1,10 +1,11 @@
 package com.app.pad2627.features.user.domain.model
 
-// IMPORT ENUMERADOS
 import com.app.pad2627.core.model.BudgetRange
 import com.app.pad2627.core.model.LocalType
 import com.app.pad2627.core.model.CuisineType
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class GastroPref(
     /* Contiene las preferencias gastronómicas del usuario
         - Rango de presupuesto

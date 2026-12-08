@@ -17,15 +17,14 @@ data class User(
      */
 
     // ---------- Datos de inicio de sesión ----------
-    var id: String, // se asigna un ID aleatorio, no se puede cambiar
-    var email: String, // no se puede cambiar
+    var id: String, // se asigna un ID aleatorio desde Auth
     val rol: Rol = Rol.CLIENT, // rol del usuario
 //    val joinDate: Long, // fecha de registro (posible)
 
     // ---------- Datos del usuario básicos, salud y preferencias gastronómicas ----------
     val basicInfo: UserBasicInfo,
     val healthProfile: HealthProfile = HealthProfile(),
-//    val gastroPref: GastroPref = GastroPref(),
+    val gastroPref: GastroPref = GastroPref(),
 )
 
 enum class Rol {

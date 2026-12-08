@@ -16,7 +16,7 @@ data class UserBasicInfo(
 //    val birthDate: Long, // tipo fecha
 //    val age: Int, // se calcula automáticamente usando birthDate (investigar)
 
-    // ---------- Información visible  ----------
+    // ---------- Información visible ----------
     val username: String,
     val photoURL: String? = null,
     val bio: String = "",
