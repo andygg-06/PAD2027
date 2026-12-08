@@ -7,8 +7,8 @@ import com.app.pad2627.core.model.DietType
 import com.app.pad2627.core.model.LocalType
 import kotlinx.serialization.Serializable
 
-// ==================== User ====================
-/* Contiene los datos principales del usuario.
+/*  ==================== User ====================
+    Contiene los datos principales del usuario.
     - Datos de inicio de sesión: id, email, rol
     - Preferencias de ajustes
     - Información básica
@@ -17,7 +17,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class User(
     // ---------- Datos de inicio de sesión ----------
-    var id: String, // se asigna un ID aleatorio desde Auth
+    val id: String, // se asigna un ID aleatorio desde Auth
     val rol: Rol = Rol.CLIENT, // rol del usuario
 //    val joinDate: Long, // fecha de registro (posible)
 
@@ -33,8 +33,8 @@ enum class Rol {
     BUSINESS, // dueños de un servicio
 }
 
-// ==================== UserBasicInfo ===============
-/* Contiene los datos básicos del usuario:
+/*  ==================== UserBasicInfo ===============
+    Contiene los datos básicos del usuario:
     - Información personal
     - Nombre de usuario
     - Información biográfica
@@ -53,8 +53,8 @@ data class UserBasicInfo(
     val bio: String = "",
 )
 
-// ==================== HealthProfile ====================
-/* Contiene la información de salud del usuario
+/*  ==================== HealthProfile ====================
+    Contiene la información de salud del usuario
     - Tipo de dieta
     - Lista de alergias (sin repetición)
  */
@@ -64,8 +64,8 @@ data class HealthProfile(
     val allergies: Set<Allergies> = emptySet(),
 )
 
-// ==================== GastroPref ====================
-/* Contiene las preferencias gastronómicas del usuario
+/*  ==================== GastroPref ====================
+    Contiene las preferencias gastronómicas del usuario
     - Rango de presupuesto
     - Tipos de locales (lista sin repeticiones)
     - Tipo de cocinas favoritas (lista sin repetición)
