@@ -1,7 +1,7 @@
 package com.app.pad2627.features.auth.presentation
 
 /*  ==================== AuthAction ====================
- *  Contiene las posibles acciones que puede hacer el usuario
+    Contiene las posibles acciones que puede hacer el usuario
  */
 sealed interface AuthAction {
     data class EmailChanged(val value : String) : AuthAction

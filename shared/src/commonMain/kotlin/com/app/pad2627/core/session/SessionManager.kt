@@ -4,10 +4,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /*  ==================== SessionManager ====================
- *  Guarda quien es el usuario actual
- *  - Auth lo llama cuando login o register -> éxito
- *  - User lee el ID de SessionManager para cargar o crear el perfil
- *  - App.kt decide que pantalla mostrar según haya sesión o no
+    Guarda quien es el usuario actual
+    - Auth lo llama cuando login o register -> éxito
+    - User lee el ID de SessionManager para cargar o crear el perfil
+    - App.kt decide que pantalla mostrar según haya sesión o no
  */
 class SessionManager {
     private val _session = MutableStateFlow<Session?>(null)

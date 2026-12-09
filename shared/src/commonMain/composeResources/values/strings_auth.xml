@@ -1,0 +1,9 @@
+<!-- ESPAÑOL: idioma por defecto -->
+
+<resources>
+
+    <!-- =============== LoginScreen.kt =============== -->
+    <string name="login_email">Correo</string>
+    <string name="login_password">Contraseña</string>
+
+</resources>

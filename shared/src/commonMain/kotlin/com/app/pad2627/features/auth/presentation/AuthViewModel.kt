@@ -13,6 +13,11 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
+/*  ==================== LoginViewModel ===============
+    Puente entre LoginScreen (UI) y la lógica de Session.
+    Guarda y conserva el estado de la pantalla
+    - Atiende las peticiones de la UI y llama a las acciones de Auth
+ */
 class AuthViewModel(
     // Se reciben por constructor los tres casos de uso + SessionManager
     private val login : LoginUseCase,
@@ -26,13 +31,13 @@ class AuthViewModel(
     val state = _state.asStateFlow() // solo lectura
 
     /*  ---------- onAction ----------
-     *  Recibe lo que hace el usuario y decide que ejecutar
+        Recibe lo que hace el usuario y decide que ejecutar
      */
     fun onAction(action : AuthAction) {
         when (action) {
             /*  Comprueba el tipo, cambia el estado de forma segura (donde it es el estado actual)
-             *  y con it.copy() crea un estado nuevo con el nuevo email/password y error=null, sin
-             *  modificar el estado existente. Se comparan para saber qué redibujar.
+                y con it.copy() crea un estado nuevo con el nuevo email/password y error=null, sin
+                modificar el estado existente. Se comparan para saber qué redibujar.
              */
             is AuthAction.EmailChanged ->
                 _state.update { it.copy(email = action.value, error = null) }
@@ -41,7 +46,7 @@ class AuthViewModel(
                 _state.update { it.copy(password = action.value, error = null) }
 
             /*  Al ser data object se comparan directamente con el objeto, se lee el estado actual
-             *  y se llaman a las funciones correspondientes.
+                y se llaman a las funciones correspondientes.
              */
             AuthAction.LoginClicked ->
                 submit { login(state.value.email, state.value.password) }
@@ -58,9 +63,9 @@ class AuthViewModel(
     }
 
     /*  ---------- submit ----------
-     *  Lógica compartida de login y register, pone la carga, ejecuta la llamada y
-     *  gestiona éxito o error.
-     *  Ejecuta el AuthRepository.invoke() correspondiente
+        Lógica compartida de login y register, pone la carga, ejecuta la llamada y
+        gestiona éxito o error.
+        Ejecuta el AuthRepository.invoke() correspondiente
      */
     private fun submit(call : suspend () -> Result<AuthSession>) = viewModelScope.launch {
         _state.update { it.copy(loading = true, error = null) }

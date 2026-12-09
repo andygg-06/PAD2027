@@ -4,7 +4,7 @@ import com.app.pad2627.features.auth.domain.model.AuthSession
 
 
 /*  =============== Interfaz Auth ===============
- *  Indica las operaciones que autentificación que necesita la app (no su definición)
+    Indica las operaciones que autentificación que necesita la app (no su definición)
  */
 interface AuthRepository {
     // Comprueba si existen las credenciales (email y password) y devuelve quién es
